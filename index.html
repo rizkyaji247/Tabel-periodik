@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meja Unsur</title>
+<meta name="claude:search" content="Tabel periodik interaktif berbahasa Indonesia dengan 118 unsur, animasi atom, dan lab untuk mencampur unsur serta bahan sehari-hari. Lab lanjutan: tuang bahan ke gelas, panaskan, beri listrik atau api, lalu bawa hasilnya ke titrasi dan pH meter, kalorimeter, distilasi, penyaringan, spektroskopi, uji nyala, dan mikroskop, dengan grafik dan laporan PDF. Ada juga simulasi tekanan dan gelombang kejut. Nama lain: simulator kimia, virtual lab, periodic table.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+<link rel="stylesheet" href="css/gaya.css">
+<link rel="stylesheet" href="css/lanjutan.css">
+</head>
+<body>
+<header class="atas">
+  <a class="merek" href="#tabel">Meja Unsur</a>
+  <nav aria-label="Halaman utama">
+    <a href="#tabel">Tabel periodik</a>
+    <a href="#lab">Lab campuran</a>
+    <a href="#lanjutan">Lab lanjutan</a>
+    <a href="#kamus">Kamus istilah</a>
+  </nav>
+  <div class="samping">
+    <a href="#misi" class="kecil">Misi</a>
+    <button id="suara" class="kecil" type="button" aria-pressed="true">Suara: hidup</button>
+  </div>
+</header>
+
+<main>
+  <!-- TABEL -->
+  <section id="v-tabel" class="layar">
+    <div class="judul">
+      <h1>Tabel periodik</h1>
+      <p>Pilih satu kotak untuk mengenal unsurnya.</p>
+    </div>
+    <div class="alat">
+      <label class="cari">Cari unsur<input id="cari" type="search" placeholder="Nama, simbol, atau nomor" autocomplete="off"></label>
+      <label>Warnai menurut
+        <select id="mode"><option value="kat">Kelompok unsur</option><option value="wujud">Wujud pada suhu ini</option><option value="en">Kuat menarik elektron</option></select>
+      </label>
+      <label class="geser">Suhu <output id="suhuT-teks"></output><input id="suhuT" type="range" min="0" max="1000" value="333"></label>
+    </div>
+    <p id="cari-info" role="status"></p>
+    <div class="gulir" id="gulir-tabel"><div id="tabel" role="group" aria-label="Tabel periodik 118 unsur">
+      <div id="intip"><canvas id="intip-atom" aria-hidden="true"></canvas><div id="intip-teks"></div></div>
+    </div></div>
+    <div id="legenda"></div>
+    <div id="baca" class="dua">
+      <div>
+        <h2>Membaca kotak unsur</h2>
+        <div id="anatomi"></div>
+      </div>
+      <div>
+        <h2>Membaca konfigurasi elektron</h2>
+        <p>Bayangkan gedung bioskop. <b>Kulit</b> adalah lantainya, <b>subkulit</b> adalah ruangannya, dan <b>elektron</b> adalah penontonnya. Kursi paling dekat inti diisi lebih dulu.</p>
+        <div id="contoh-konf"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LAB -->
+  <section id="v-lab" class="layar" hidden>
+    <div class="judul">
+      <h1>Lab campuran</h1>
+      <p>Masukkan sampai empat bahan, atur suhunya, lalu campurkan.</p>
+    </div>
+    <div id="spanduk-misi" hidden></div>
+    <div class="lab">
+      <div class="rak">
+        <div class="tab" role="group" aria-label="Jenis bahan">
+          <button type="button" data-rak="bahan" aria-pressed="true">Sehari-hari</button><button type="button" data-rak="lab" aria-pressed="false">Bahan lab</button><button type="button" data-rak="unsur" aria-pressed="false">Unsur</button>
+        </div>
+        <input id="cari-rak" type="search" placeholder="Cari bahan" aria-label="Cari bahan" autocomplete="off">
+        <div id="rak"></div>
+      </div>
+      <div class="meja">
+        <div class="gelas" id="gelas-kotak">
+          <canvas id="gelas" role="img" aria-label="Gelas laboratorium"></canvas>
+          <div id="isi"></div>
+        </div>
+        <div class="kendali">
+          <label class="geser">Suhu <output id="suhuL-teks"></output><input id="suhuL" type="range" min="0" max="1000"></label>
+          <div id="suhu-cepat" class="baris"></div>
+          <div class="baris aksi">
+            <button type="button" id="api" class="sakelar" aria-pressed="false">Percikan api</button>
+            <button type="button" id="listrik" class="sakelar" aria-pressed="false">Listrik</button>
+            <button type="button" id="kosongkan">Kosongkan</button>
+            <button type="button" id="campur" class="utama">Campurkan</button>
+          </div>
+        </div>
+      </div>
+      <div class="hasil" id="hasil" aria-live="polite"></div>
+    </div>
+    <div class="coba">
+      <h2>Kombinasi untuk dicoba</h2>
+      <div id="coba" class="baris"></div>
+      <p class="catatan">Daftar reaksi di sini disusun manual lalu dicocokkan dengan WebElements, PubChem, RSC, Wikipedia, dan sumber lain. Setiap hasil menampilkan tautan sumbernya dan menandai bagian yang masih perkiraan. Warna, kecepatan, dan ledakan di animasi hanya ilustrasi. Kalau sebuah kombinasi belum ada di daftar, web ini tidak menebak hasilnya. Jangan mencoba bahan laboratorium sungguhan tanpa guru.</p>
+    </div>
+  </section>
+
+  <!-- LAB LANJUTAN -->
+  <section id="v-lanjutan" class="layar" hidden>
+    <div class="judul"><h1>Lab lanjutan</h1><p>Ruang simulasi dengan alat ukur, untuk tingkat SMP dan SMA ke atas.</p></div>
+    <div id="lanjutan-isi"></div>
+  </section>
+
+  <!-- KAMUS -->
+  <section id="v-kamus" class="layar" hidden>
+    <div class="judul"><h1>Kamus istilah</h1><p>Arti kata-kata teknis dalam bahasa sehari-hari.</p></div>
+    <div class="alat"><label class="cari">Cari istilah<input id="cari-kamus" type="search" placeholder="Misalnya: isotop" autocomplete="off"></label></div>
+    <div id="kamus"></div>
+  </section>
+
+  <!-- MISI -->
+  <section id="v-misi" class="layar" hidden>
+    <div class="judul"><h1>Misi</h1><p>Tantangan tambahan untuk dikerjakan di lab. Tidak wajib.</p></div>
+    <div id="misi"></div>
+    <h2>Catatan temuan</h2>
+    <p id="temuan-info"></p>
+    <div id="temuan" class="baris"></div>
+  </section>
+</main>
+
+<footer>
+  <p>Data unsur dicocokkan dengan PubChem (NIH). Titik leleh dan didih berlaku pada tekanan udara biasa. Ukuran atom, jarak, dan kecepatan animasi tidak sesuai skala.</p>
+</footer>
+
+<aside id="panel" role="dialog" aria-modal="true" aria-labelledby="p-nama" hidden></aside>
+<div id="tirai" hidden></div>
+<div id="pop" role="tooltip" hidden></div>
+
+<script src="js/unsur.js"></script>
+<script src="js/bahan.js"></script>
+<script src="js/reaksi.js"></script>
+<script src="js/sumber.js"></script>
+<script src="js/kamus.js"></script>
+<script src="js/suara.js"></script>
+<script src="js/animasi.js"></script>
+<script src="js/lanjutan/gas1d.js"></script>
+<script src="js/lanjutan/model-gelombang.js"></script>
+<script src="js/lanjutan/grafik.js"></script>
+<script src="js/lanjutan/perekam.js"></script>
+<script src="js/lanjutan/alat.js"></script>
+<script src="js/lanjutan/pdf.js"></script>
+<script src="js/lanjutan/laporan.js"></script>
+<script src="js/lanjutan/penjelasan-gelombang.js"></script>
+<script src="js/lanjutan/meja-gelombang.js"></script>
+<script src="js/lanjutan/zat.js"></script>
+<script src="js/lanjutan/kimia.js"></script>
+<script src="js/lanjutan/cerita.js"></script>
+<script src="js/lanjutan/bejana.js"></script>
+<script src="js/lanjutan/lab-kerja.js"></script>
+<script src="js/lanjutan/meja-reaksi.js"></script>
+<script src="js/lanjutan/meja-titrasi.js"></script>
+<script src="js/lanjutan/meja-kalori.js"></script>
+<script src="js/lanjutan/meja-distilasi.js"></script>
+<script src="js/lanjutan/meja-spektrum.js"></script>
+<script src="js/lanjutan/meja-mikroskop.js"></script>
+<script src="js/lanjutan/ruang.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
